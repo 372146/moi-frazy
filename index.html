@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f6fed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<title>Мои фразы</title>
+</head>
+<body>
+<main>
+  <section id="review">
+    <div class="bar">
+      <div id="stats"></div>
+      <div class="filters">
+        <select id="modeSel" title="Режим">
+          <option value="auto">Режим: авто</option>
+          <option value="cloze">Пропуск</option>
+          <option value="recall">Вспомнить</option>
+          <option value="build">Собрать</option>
+        </select>
+        <select id="tagSel" title="Метка"></select>
+      </div>
+    </div>
+    <div id="card"></div>
+  </section>
+
+  <section id="library" hidden>
+    <div id="libView">
+      <button type="button" id="btnNew" class="primary wide">＋ Добавить фразу</button>
+      <div class="row" style="margin-top:12px">
+        <input id="q" type="search" placeholder="Поиск">
+        <select id="listTag"></select>
+      </div>
+      <div id="items"></div>
+    </div>
+    <div id="add" hidden>
+      <h2 id="formTitle">Новая фраза</h2>
+      <label>Английский текст
+        <textarea id="fEn" rows="3" placeholder="This is in line with your recommendation." spellcheck="false"></textarea>
+      </label>
+      <label>Что скрывать в пропуске (необязательно)
+        <div class="row">
+          <input id="fCore" placeholder="in line with" spellcheck="false">
+          <button type="button" id="btnSel" class="ghost">Скрыть выделенное</button>
+        </div>
+      </label>
+      <label>Перевод / подсказка
+        <textarea id="fRu" rows="2" placeholder="Это соответствует вашей рекомендации."></textarea>
+      </label>
+      <button type="button" id="btnTr" class="ghost" hidden>Подсказать перевод</button>
+      <label>Заметка (необязательно)
+        <input id="fNote" placeholder="официальный стиль, деловая переписка">
+      </label>
+      <label>Метка (необязательно)
+        <input id="fTag" list="tagList" placeholder="работа">
+        <datalist id="tagList"></datalist>
+      </label>
+      <div id="formMsg" class="msg"></div>
+      <div class="row">
+        <button type="button" id="btnSave" class="primary">Сохранить</button>
+        <button type="button" id="btnDone" class="ghost">Готово</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="progress" hidden><div id="progBody"></div></section>
+
+  <section id="more" hidden>
+    <h2>Как пользоваться</h2>
+    <details open><summary>1. Как добавить фразу</summary>
+      <p>Откройте «Библиотеку» и нажмите «＋ Добавить фразу». Впишите английское предложение или устойчивое выражение и его перевод на русский. После сохранения форма остаётся открытой, чтобы сразу записать следующую. Когда закончите, нажмите «Готово».</p></details>
+    <details><summary>2. Что такое «скрывать»</summary>
+      <p>Это ключевая часть фразы, которую нужно вспомнить. Выделите её пальцем в английском тексте и нажмите «Скрыть выделенное». Например, в предложении «This is in line with your recommendation» скройте «in line with». Если ничего не скрывать, фраза будет тренироваться в двух других режимах.</p></details>
+    <details><summary>3. Три режима тренировки</summary>
+      <p><b>Пропуск:</b> в предложении пустое место, нужно вписать скрытую часть. <b>Вспомнить:</b> дан перевод, нужно написать всю фразу по-английски. <b>Собрать:</b> слова перемешаны, нужно нажать их в правильном порядке. Режим «авто» выбирает случайно подходящий.</p></details>
+    <details><summary>4. Оценки и повторения</summary>
+      <p>Если ответили верно, оцените, насколько было легко: «Трудно», «Хорошо» или «Легко». Чем легче, тем позже фраза вернётся. Если ошиблись, нажмите «Дальше»: фраза повторится ещё раз в этой же сессии и вернётся завтра. Если ошибка из-за опечатки, нажмите «Засчитать».</p></details>
+    <details><summary>5. Сколько фраз в день</summary>
+      <p>Новые фразы появляются порциями. По умолчанию 10 в день, это меняется ниже в настройках. Старые фразы показываются тогда, когда пора их повторить.</p></details>
+    <details><summary>6. Офлайн и сохранность данных</summary>
+      <p>Приложение работает без интернета. Все фразы хранятся только в этом браузере на этом устройстве. Если очистить данные браузера или сменить телефон, фразы пропадут. Поэтому раз в неделю нажимайте «Сохранить копию» ниже и храните файл.</p></details>
+    <details><summary>7. Как поставить на главный экран</summary>
+      <p>Откройте приложение по ссылке. В Chrome на Android: меню ⋮ → «Установить приложение». В Safari на iPhone: «Поделиться» → «На экран Домой».</p></details>
+
+    <h2>Настройки</h2>
+    <label>Новых фраз в день
+      <input id="newPerDay" type="number" min="0" max="100">
+    </label>
+    <label>Режим по умолчанию
+      <select id="defMode" style="width:100%;padding:12px;margin-top:4px">
+        <option value="auto">Авто</option>
+        <option value="cloze">Пропуск</option>
+        <option value="recall">Вспомнить</option>
+        <option value="build">Собрать</option>
+      </select>
+    </label>
+    <label>Оформление
+      <select id="themeSel" style="width:100%;padding:12px;margin-top:4px">
+        <option value="auto">Как в системе</option>
+        <option value="light">Светлое</option>
+        <option value="dark">Тёмное</option>
+      </select>
+    </label>
+
+    <h3>Копия данных</h3>
+    <div class="row">
+      <button type="button" id="btnExport" class="ghost">Сохранить копию</button>
+      <button type="button" id="btnImport" class="ghost">Загрузить копию</button>
+      <input id="fileIn" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p class="small" id="backupInfo"></p>
+
+    <h3>Связь с Кельвином</h3>
+    <p class="small">Напишите, что улучшить или что не работает. Кнопка подготовит сообщение с данными о приложении. Вставьте его в чат с Кельвином.</p>
+    <textarea id="fbText" rows="3" placeholder="Ваш комментарий"></textarea>
+    <button type="button" id="btnCopyMsg" class="primary wide" style="margin-top:8px">Написать Кельвину</button>
+    <textarea id="fbOut" rows="6" readonly hidden style="margin-top:8px"></textarea>
+    <div id="fbMsg" class="msg ok"></div>
+    <p class="small" id="ver"></p>
+  </section>
+</main>
+<nav>
+  <button data-tab="review" class="active"><i>🔁</i>Повторение</button>
+  <button data-tab="library"><i>📚</i>Библиотека</button>
+  <button data-tab="progress"><i>📊</i>Прогресс</button>
+  <button data-tab="more"><i>⋯</i>Ещё</button>
+</nav>
+<script src="app.js"></script>
+</body>
+</html>

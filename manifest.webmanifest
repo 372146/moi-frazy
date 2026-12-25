@@ -1,0 +1,1 @@
+{"name": "Мои фразы", "short_name": "Мои фразы", "start_url": ".", "scope": ".", "display": "standalone", "background_color": "#f6f7fb", "theme_color": "#2f6fed", "lang": "ru", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}
